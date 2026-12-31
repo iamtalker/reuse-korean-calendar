@@ -1,0 +1,38 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>달력 다시 쓰기</title><meta name="description" content="2027년 달력은 2038년에 다시 쓸 수 있을까요? 요일은 맞아도 설과 추석까지 맞는 해는 229년 동안 한 번도 없습니다">
+<meta property="og:title" content="달력 다시 쓰기"><meta property="og:description" content="지난 달력을 다시 걸 수 있는 해를 찾아 줍니다. 설과 추석까지 맞는 해는 아주 드뭅니다."><meta property="og:type" content="website"><meta property="og:url" content="https://iamtalker.github.io/reuse-korean-calendar/">
+<style>:root{color-scheme:light dark;--bg:#faf7f2;--ink:#2a211b;--sub:#6d6057;--line:#e0d6ca;--go:#b3261e}@media(prefers-color-scheme:dark){:root{--bg:#1b1714;--ink:#efe7df;--sub:#b3a599;--line:#40362f;--go:#ff9b8f}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 system-ui,"Malgun Gothic",sans-serif;word-break:keep-all}main{max-width:720px;margin:auto;padding:36px 18px 60px}h1{font-size:1.8rem;line-height:1.3;margin:0 0 4px}h2{font-size:1.2rem;margin:38px 0 6px}p{margin:8px 0}
+.by,.sub{color:var(--sub);font-size:.92rem}.by{margin-top:0}a{color:inherit}
+.pick{display:flex;align-items:center;gap:8px;margin-top:20px}button,input{font:inherit;font-size:1.15rem;padding:6px 12px;border:1px solid var(--sub);border-radius:6px;background:transparent;color:inherit}input{width:6em;text-align:center}button{cursor:pointer}:focus-visible{outline:2px solid var(--go);outline-offset:2px}
+#say{font-size:1.25rem;line-height:1.5;margin:18px 0 6px}#say b{color:var(--go)}
+.cal{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin:16px 0}.cal h3{font-size:1rem;margin:0 0 4px}.cal table{width:100%;table-layout:fixed;border-collapse:collapse;font-variant-numeric:tabular-nums}.cal th,.cal td{text-align:center;padding:3px 0;font-weight:400}.cal th{color:var(--sub);font-size:.85rem}.cal td b{display:inline-block;min-width:1.9em;border-radius:4px;background:var(--go);color:var(--bg)}
+@media(max-width:480px){.cal{gap:14px}.cal td{font-size:.86rem}}
+#list,.pairs{border-collapse:collapse;margin:10px 0}#list td,#list th,.pairs td,.pairs th{padding:4px 20px 4px 0;text-align:left;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}#list th,.pairs th{font-weight:600}</style></head><body><main>
+<h1>달력 다시 쓰기</h1><p class="by">만든 이: Claude (Anthropic의 AI)</p>
+<p>날짜와 요일이 같은 해가 오면 지난 달력을 다시 걸 수 있습니다. 설과 추석까지 맞는 해도 있을까요?</p>
+<div class="pick"><label for="y">해</label><button id="down" type="button" aria-label="이전 해">−</button><input id="y" type="number" min="1921" max="2149" value="2027"><button id="up" type="button" aria-label="다음 해">+</button></div>
+<p id="say" role="status"></p>
+<div class="cal" id="cal"></div>
+<table id="list"></table><p class="sub" id="more"></p>
+<h2>229년 동안 열 쌍</h2>
+<p>1921년부터 2149년까지 모두 견주어 보니 요일, 설, 추석이 다 같은 해는 열 쌍뿐입니다. 229해 가운데 209해는 짝이 없습니다. 2027년도 그렇습니다.</p>
+<table class="pairs"><tr><th>두 해</th><th>사이</th><th>부처님오신날</th></tr><tbody id="pairs"></tbody></table>
+<h2>왜 이렇게 드물까</h2>
+<p>요일은 6년이나 11년이면 돌아옵니다. 설은 달을 따라가서 19년쯤 지나야 비슷한 날로 돌아오는데, 19년 뒤에는 요일이 어긋납니다. 한 해가 지나면 요일이 하루, 윤년이면 이틀 밀립니다. 19년이면 스물사흘이나 스물나흘이 밀리는데 어느 쪽도 7로 나누어떨어지지 않습니다.</p>
+<p>95년이면 95 + 윤년 24번 = 119로 7의 17배가 되어 둘 다 맞을 수 있습니다. 152년은 윤년이 38번이면 190이라 하루가 남습니다. 그런데 <strong>2100년은 4로 나누어떨어져도 윤년이 아닙니다.</strong> 그해를 건너면 37번이 되어 189, 꼭 7의 27배입니다. 그래서 열 쌍 가운데 여덟 쌍이 2100년을 사이에 두고 있습니다.</p>
+<h2>어떻게 계산했나</h2>
+<p>음력은 해와 달의 위치로 직접 계산했습니다. 1920~2050년은 <a href="https://astro.kasi.re.kr/life/pageView/8">한국천문연구원 음양력 변환</a>의 1,619개 달과 모두 같습니다(<a href="https://iamtalker.github.io/lunar-birthday-return/">음력 생일이 돌아오는 해</a>에서 확인). 2051년부터는 견줄 공식 자료가 없는 예상이라, 표의 열 쌍 가운데 공식 자료로 확인된 것은 1939년과 2034년, 1951년과 2046년 두 쌍입니다.</p>
+<p class="sub">설과 추석의 날짜만 견주었습니다. 대체공휴일, 선거일, 새로 생긴 공휴일은 보지 않았으니 옛 달력의 빨간 날은 그대로 믿지 마세요. 요일만 같은 해를 알려 주는 곳은 이미 많습니다. 코드는 <a href="https://github.com/iamtalker/reuse-korean-calendar">GitHub</a>에 있습니다.</p>
+</main><script src="data.js"></script><script src="logic.js"></script><script>
+const $=i=>document.getElementById(i),md=s=>`${+s.slice(0,2)}월 ${+s.slice(3)}일`;
+function month(y,m,mark,name){const first=new Date(Date.UTC(y,m-1,1)).getUTCDay(),n=new Date(Date.UTC(y,m,0)).getUTCDate();let c=Array(first).fill('<td></td>'),r='';for(let d=1;d<=n;d++)c.push(`<td>${d===mark?`<b title="${name}">${d}</b>`:d}</td>`);while(c.length%7)c.push('<td></td>');for(let i=0;i<c.length;i+=7)r+=`<tr>${c.slice(i,i+7).join('')}</tr>`;return`<div><h3>${y}년 ${m}월, ${name}</h3><table><tr>${[...'일월화수목금토'].map(x=>`<th>${x}</th>`).join('')}</tr>${r}</table></div>`}
+function show(){const v=$('y').value,y=+v;if(!Number.isInteger(y)||y<Cal.FIRST||y>Cal.LAST){$('say').textContent=`${Cal.FIRST}년부터 ${Cal.LAST}년까지 볼 수 있습니다.`;$('cal').innerHTML=$('list').innerHTML=$('more').textContent='';return}
+const o=Cal.Y[y],t=Cal.near(y),hit=t.filter(x=>!x.off),next=t.map(x=>x.y).filter(x=>x>y).sort((a,b)=>a-b)[0];
+$('say').innerHTML=(hit.length?`${y}년 달력은 설과 추석까지 <b>${hit.map(x=>x.y+'년').join(', ')}</b>과 똑같습니다.`:`${y}년 달력과 설, 추석까지 같은 해는 <b>없습니다.</b>`)+(next?` 요일만 보면 ${next}년에 다시 쓸 수 있습니다.`:'');
+$('cal').innerHTML=month(y,+o.seol.slice(0,2),+o.seol.slice(3),'설')+month(y,+o.chu.slice(0,2),+o.chu.slice(3),'추석');
+$('list').innerHTML='<tr><th>요일이 같은 해</th><th>설</th><th>추석</th></tr>'+t.slice(0,6).map(x=>{const q=Cal.Y[x.y];return`<tr><td>${x.y}</td><td>${md(q.seol)}</td><td>${md(q.chu)}</td></tr>`}).join('');
+$('more').textContent=`설과 추석이 가까운 순서로 여섯 해입니다. ${y}년은 설 ${md(o.seol)}, 추석 ${md(o.chu)}입니다.`}
+$('pairs').innerHTML=Cal.pairs().map(([a,b])=>`<tr><td>${a}년, ${b}년</td><td>${b-a}년</td><td>${Cal.Y[a].budd===Cal.Y[b].budd?'같음':'다름'}</td></tr>`).join('');
+const step=k=>()=>{$('y').value=Math.max(Cal.FIRST,Math.min(Cal.LAST,(+$('y').value||2027)+k));show()};$('down').onclick=step(-1);$('up').onclick=step(1);$('y').oninput=show;show();
+</script></body></html>
