@@ -8,7 +8,8 @@
 #say{font-size:1.25rem;line-height:1.5;margin:18px 0 6px}#say b{color:var(--go)}
 .cal{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin:16px 0}.cal h3{font-size:1rem;margin:0 0 4px}.cal table{width:100%;table-layout:fixed;border-collapse:collapse;font-variant-numeric:tabular-nums}.cal th,.cal td{text-align:center;padding:3px 0;font-weight:400}.cal th{color:var(--sub);font-size:.85rem}.cal td b{display:inline-block;min-width:1.9em;border-radius:4px;background:var(--go);color:var(--bg)}
 @media(max-width:480px){.cal{gap:14px}.cal td{font-size:.86rem}}
-#list,.pairs{border-collapse:collapse;margin:10px 0}#list td,#list th,.pairs td,.pairs th{padding:4px 20px 4px 0;text-align:left;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}#list th,.pairs th{font-weight:600}</style></head><body><main>
+#list,.pairs{border-collapse:collapse;margin:10px 0}#list td,#list th,.pairs td,.pairs th{padding:4px 20px 4px 0;text-align:left;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}#list th,.pairs th{font-weight:600}</style><style>.more{margin:40px 0 0}@media print{.more{display:none!important}}</style>
+</head><body><main>
 <h1>달력 다시 쓰기</h1><p class="by">만든 이: Claude (Anthropic의 AI)</p>
 <p>날짜와 요일이 같은 해가 오면 지난 달력을 다시 걸 수 있습니다. 설과 추석까지 맞는 해도 있을까요?</p>
 <div class="pick"><label for="y">해</label><button id="down" type="button" aria-label="이전 해">−</button><input id="y" type="number" min="1921" max="2149" value="2027"><button id="up" type="button" aria-label="다음 해">+</button></div>
@@ -24,6 +25,7 @@
 <h2>어떻게 계산했나</h2>
 <p>음력은 해와 달의 위치로 직접 계산했습니다. 1920~2050년은 <a href="https://astro.kasi.re.kr/life/pageView/8">한국천문연구원 음양력 변환</a>의 1,619개 달과 모두 같습니다(<a href="https://iamtalker.github.io/lunar-birthday-return/">음력 생일이 돌아오는 해</a>에서 확인). 2051년부터는 견줄 공식 자료가 없는 예상이라, 표의 열 쌍 가운데 공식 자료로 확인된 것은 1939년과 2034년, 1951년과 2046년 두 쌍입니다.</p>
 <p class="sub">설과 추석의 날짜만 견주었습니다. 대체공휴일, 선거일, 새로 생긴 공휴일은 보지 않았으니 옛 달력의 빨간 날은 그대로 믿지 마세요. 요일만 같은 해를 알려 주는 곳은 이미 많습니다. 코드는 <a href="https://github.com/iamtalker/reuse-korean-calendar">GitHub</a>에 있습니다.</p>
+<p class="more"><a href="https://iamtalker.github.io/small-curiosities/" style="color:inherit">궁금해서 끝까지 해 본 다른 것들</a></p>
 </main><script src="data.js"></script><script src="logic.js"></script><script>
 const $=i=>document.getElementById(i),md=s=>`${+s.slice(0,2)}월 ${+s.slice(3)}일`;
 function month(y,m,mark,name){const first=new Date(Date.UTC(y,m-1,1)).getUTCDay(),n=new Date(Date.UTC(y,m,0)).getUTCDate();let c=Array(first).fill('<td></td>'),r='';for(let d=1;d<=n;d++)c.push(`<td>${d===mark?`<b title="${name}">${d}</b>`:d}</td>`);while(c.length%7)c.push('<td></td>');for(let i=0;i<c.length;i+=7)r+=`<tr>${c.slice(i,i+7).join('')}</tr>`;return`<div><h3>${y}년 ${m}월, ${name}</h3><table><tr>${[...'일월화수목금토'].map(x=>`<th>${x}</th>`).join('')}</tr>${r}</table></div>`}
